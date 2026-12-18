@@ -1,237 +1,271 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Rang Quti</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#f3f5f9;color:#111827;padding-bottom:74px}
-.screen{display:none;padding:16px;max-width:440px;margin:0 auto}
-.screen.active{display:block}
-h1{font-size:22px;margin:4px 0 12px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
-.big{font-size:28px;font-weight:800;margin:0}
-.green{color:#16a34a;font-size:24px;font-weight:800;margin:10px 0 2px}
-.muted{color:#6b7280;font-size:13px;margin:4px 0}
-.link-box{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:10px;font-size:13px;word-break:break-all;margin:10px 0}
-.row{display:flex;gap:10px}
-.btn{border:none;border-radius:12px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;width:100%}
-.btn-light{background:#e8ecf4;color:#111827}
-.btn-dark{background:#141c2f;color:#fff}
-.ch-btn{display:block;text-decoration:none;text-align:center;margin-bottom:8px}
-.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.pill{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
-.tubes{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:22px 0;min-height:170px}
-.tube{width:56px;height:168px;border:3px solid #1e293b;border-top:none;border-radius:0 0 28px 28px;padding:6px 4px 5px;display:flex;flex-direction:column-reverse;gap:3px;background:#fff;cursor:pointer;transition:transform .14s}
-.tube.selected{transform:translateY(-14px);border-color:#2563eb}
-.layer{height:24%;border-radius:6px}
-.tube .layer:first-child{border-radius:6px 6px 20px 20px}
-.nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:space-around;align-items:center}
-.nav button{background:none;border:none;font-size:12px;font-weight:700;color:#6b7280;padding:8px 16px}
-.nav button.active{color:#111827}
-#toast{text-align:center;min-height:20px;font-size:13px;font-weight:600;color:#2563eb}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rang Quti</title>
+  <script>
+    document.write('<script src="' + 'https://' + 'telegram.org' + '/js/telegram-web-app.js"><\/script>');
+  </script>
+  <style>
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:#f3f5f9;color:#111827;padding-bottom:76px}
+    .screen{display:none;padding:16px;max-width:480px;margin:0 auto}
+    .screen.active{display:block}
+    h1{font-size:22px;margin:4px 0 12px}
+    .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+    .big{font-size:28px;font-weight:800;margin:4px 0}
+    .green{color:#16a34a;font-size:24px;font-weight:800;margin:4px 0}
+    .muted{color:#6b7280;font-size:13px;margin:4px 0}
+    .link-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;font-size:13px;word-break:break-all;margin:8px 0}
+    .row{display:flex;gap:10px}
+    .btn{border:none;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer;flex:1;background:#e5e7eb;color:#111827}
+    .btn.dark{background:#0f172a;color:#fff}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .pill{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .tubes{display:flex;justify-content:center;gap:10px;margin:20px 0;flex-wrap:wrap}
+    .tube{width:54px;height:164px;border:3px solid #1e293b;border-top:none;border-radius:0 0 28px 28px;padding:6px 4px;display:flex;flex-direction:column-reverse;gap:4px;background:#fff;cursor:pointer;transition:transform .12s}
+    .tube.selected{transform:translateY(-10px);border-color:#2563eb}
+    .ball{height:34px;border-radius:8px;width:100%}
+    input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;margin:8px 0}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;padding:10px 8px}
+    .nav button{flex:1;border:none;background:none;font-weight:700;font-size:14px;color:#6b7280;padding:8px;cursor:pointer}
+    .nav button.active{color:#111827}
+  </style>
 </head>
 <body>
-<section id="tab-friends" class="screen">
-  <h1>Do'stlar</h1>
-  <div class="card">
-    <p class="big" id="totalRefs">0</p>
-    <p class="muted">taklif qilingan do'stlar</p>
-    <p class="muted" id="refBreakdown">Faol: 0 • Faol emas: 0</p>
-    <p class="green" id="refEarned">0 so'm</p>
-    <p class="muted">referal orqali topilgan</p>
-  </div>
-  <div class="card">
-    <p class="muted" id="rewardLabel">Har bir do'st uchun 20 000 so'm olasiz</p>
-    <div class="link-box" id="refLink">Yuklanmoqda...</div>
-    <div class="row">
-      <button class="btn btn-light" onclick="copyRef()">Nusxalash</button>
-      <button class="btn btn-dark" onclick="shareRef()">Ulashish</button>
+  <div id="friends" class="screen">
+    <h1>Do'stlar</h1>
+    <div class="card">
+      <div class="muted">Taklif qilingan do'stlar</div>
+      <div id="refCount" class="big">0</div>
+      <div class="muted">Taklif havolangiz</div>
+      <div id="refLink" class="link-box">-</div>
+      <button class="btn dark" style="width:100%" onclick="copyRef()">Havolani nusxalash</button>
+      <div id="refMsg" class="muted"></div>
     </div>
   </div>
-</section>
-<section id="tab-game" class="screen active">
-  <div class="hud">
-    <div id="hearts">❤️❤️❤️</div>
-    <div class="pill" id="balancePill">0 so'm</div>
+
+  <div id="game" class="screen active">
+    <div class="topbar">
+      <div id="hearts">❤️❤️❤️</div>
+      <div id="balPill" class="pill">0 so'm</div>
+    </div>
+    <div id="stageLabel" class="muted" style="text-align:center">1-bosqich • ranglarni ajrating</div>
+    <div id="tubes" class="tubes"></div>
+    <div class="row">
+      <button class="btn" onclick="undoMove()">Orqaga</button>
+      <button class="btn dark" onclick="resetLevel()">Qayta</button>
+    </div>
+    <div id="gameMsg" class="muted" style="text-align:center;margin-top:10px"></div>
   </div>
-  <p class="muted" style="text-align:center" id="levelTitle">1-bosqich • ranglarni ajrating</p>
-  <div id="tubes" class="tubes"></div>
-  <div id="toast"></div>
-  <div class="row" style="margin-top:10px">
-    <button class="btn btn-light" onclick="undoMove()">Orqaga</button>
-    <button class="btn btn-dark" onclick="startLevel(state.level)">Qayta</button>
+
+  <div id="profile" class="screen">
+    <h1>Hisobim</h1>
+    <div class="card">
+      <div class="muted">Joriy balans</div>
+      <div id="balBig" class="green">0 so'm</div>
+      <div id="minWdText" class="muted">Minimal yechish: 10 000 so'm</div>
+    </div>
+    <div class="card">
+      <div class="muted">Karta raqami (16 ta raqam)</div>
+      <input id="cardInput" type="tel" maxlength="19" placeholder="8600 0000 0000 0000">
+      <button class="btn dark" style="width:100%" onclick="sendWd()">Pul yechish</button>
+      <div id="wdMsg" class="muted" style="margin-top:8px"></div>
+    </div>
   </div>
-</section>
-<section id="tab-account" class="screen">
-  <h1>Hisobim</h1>
-  <div id="subCard" class="card">
-    <p style="font-weight:800;margin-top:0">Davom etish uchun kanallarga obuna bo'ling</p>
-    <p class="muted">Obuna bo'lgach «Tekshirish» tugmasini bosing.</p>
-    <div id="channelList" style="margin:12px 0"></div>
-    <button class="btn btn-dark" onclick="checkSub()">Tekshirish</button>
+
+  <div class="nav">
+    <button onclick="openTab('friends', this)">Do'stlar</button>
+    <button class="active" onclick="openTab('game', this)">O'yin</button>
+    <button onclick="openTab('profile', this)">Hisobim</button>
   </div>
-  <div id="walletCard" class="card" style="display:none">
-    <p class="muted">Joriy balans</p>
-    <p class="green" id="walletBalance">0 so'm</p>
-    <p class="muted" id="walletLevel">Bosqich: 1</p>
-  </div>
-</section>
-<nav class="nav">
-  <button data-tab="friends" onclick="openTab('friends')">Do'stlar</button>
-  <button data-tab="game" class="active" onclick="openTab('game')">O'yin</button>
-  <button data-tab="account" onclick="openTab('account')">Hisobim</button>
-</nav>
-<script>
-const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {initData:"",ready(){},expand(){},openTelegramLink(u){window.open(u,"_blank")}};
-tg.ready();
-tg.expand();
-const PALETTE = ["#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899"];
-const CAP = 4;
-let state = {level:1,balance:0,subscribed:false,channels:[],ref_link:"",ref_reward:20000,total_refs:0,active_refs:0,inactive_refs:0,ref_earned:0};
-let tubes = [], historyStack = [], selected = null, hearts = 3;
-const fmt = n => Number(n).toLocaleString("ru-RU") + " so'm";
-const $ = id => document.getElementById(id);
-function openTab(name) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-  $("tab-" + name).classList.add("active");
-  document.querySelector('.nav button[data-tab="' + name + '"]').classList.add("active");
-}
-function renderUI() {
-  $("totalRefs").textContent = state.total_refs;
-  $("refBreakdown").textContent = "Faol: " + state.active_refs + " • Faol emas: " + state.inactive_refs;
-  $("refEarned").textContent = fmt(state.ref_earned);
-  $("rewardLabel").textContent = "Har bir do'st uchun " + fmt(state.ref_reward) + " olasiz";
-  $("refLink").textContent = state.ref_link;
-  $("balancePill").textContent = fmt(state.balance);
-  $("walletBalance").textContent = fmt(state.balance);
-  $("walletLevel").textContent = "Bosqich: " + state.level;
-  $("subCard").style.display = state.subscribed ? "none" : "block";
-  $("walletCard").style.display = state.subscribed ? "block" : "none";
-  const box = $("channelList");
-  box.innerHTML = "";
-  state.channels.forEach(ch => {
-    const a = document.createElement("a");
-    a.className = "btn btn-light ch-btn";
-    a.href = ch.url;
-    a.target = "_blank";
-    a.textContent = ch.title;
-    box.appendChild(a);
-  });
-}
-function generateLevel(level) {
-  const n = Math.min(3 + Math.floor((level - 1) / 2), PALETTE.length);
-  const pool = [];
-  for (let i = 0; i < n; i++) for (let j = 0; j < CAP; j++) pool.push(PALETTE.at(i));
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const t = pool.at(i);
-    pool.splice(i, 1, pool.at(j));
-    pool.splice(j, 1, t);
-  }
-  const list = [];
-  for (let i = 0; i < n; i++) list.push(pool.slice(i * CAP, (i + 1) * CAP));
-  list.push([], []);
-  return list;
-}
-function startLevel(level) {
-  tubes = generateLevel(level);
-  historyStack = [];
-  selected = null;
-  hearts = 3;
-  $("toast").textContent = "";
-  renderGame();
-}
-function renderGame() {
-  $("levelTitle").textContent = state.level + "-bosqich • ranglarni ajrating";
-  $("hearts").textContent = "❤️".repeat(hearts) + "🤍".repeat(3 - hearts);
-  const wrap = $("tubes");
-  wrap.innerHTML = "";
-  tubes.forEach((tube, idx) => {
-    const el = document.createElement("div");
-    el.className = "tube" + (selected === idx ? " selected" : "");
-    el.onclick = () => tapTube(idx);
-    tube.forEach(color => {
-      const layer = document.createElement("div");
-      layer.className = "layer";
-      layer.style.background = color;
-      el.appendChild(layer);
-    });
-    wrap.appendChild(el);
-  });
-}
-async function tapTube(idx) {
-  if (selected === null) {
-    if (tubes.at(idx).length > 0) selected = idx;
-    return renderGame();
-  }
-  if (selected === idx) {
-    selected = null;
-    return renderGame();
-  }
-  const from = tubes.at(selected), to = tubes.at(idx), top = from.at(-1);
-  if (!(to.length < CAP && (to.length === 0 || to.at(-1) === top))) {
-    hearts -= 1;
-    selected = null;
-    $("toast").textContent = "Bu probirkaga quyib bo'lmaydi!";
-    if (hearts <= 0) return startLevel(state.level);
-    return renderGame();
-  }
-  historyStack.push(tubes.map(t => t.slice()));
-  while (from.length > 0 && to.length < CAP && from.at(-1) === top) to.push(from.pop());
-  selected = null;
-  $("toast").textContent = "";
-  renderGame();
-  const won = tubes.every(t => t.length === 0 || (t.length === CAP && t.every(c => c === t.at(0))));
-  if (won) {
-    $("toast").textContent = "Bosqich yakunlandi!";
-    try {
-      const res = await fetch("/api/level-win", {
-        method: "POST",
-        headers: {"Content-Type": "application/json", "X-Init-Data": tg.initData},
-        body: JSON.stringify({level: state.level})
-      });
-      if (res.ok) {
-        const d = await res.json();
-        state.level = d.level;
-        state.balance = d.balance;
-        renderUI();
-      } else state.level += 1;
-    } catch (e) { state.level += 1; }
-    setTimeout(() => startLevel(state.level), 700);
-  }
-}
-function undoMove() {
-  if (!historyStack.length) return;
-  tubes = historyStack.pop();
-  selected = null;
-  renderGame();
-}
-function copyRef() {
-  if (navigator.clipboard) navigator.clipboard.writeText(state.ref_link);
-  $("toast").textContent = "Havola nusxalandi!";
-}
-function shareRef() {
-  tg.openTelegramLink("https:/" + "/t.me/share/url?url=" + encodeURIComponent(state.ref_link));
-}
-async function loadState(path = "/api/state") {
-  try {
-    const res = await fetch(path, {
-      method: path === "/api/state" ? "GET" : "POST",
-      headers: {"X-Init-Data": tg.initData}
-    });
-    if (res.ok) {
-      state = await res.json();
-      renderUI();
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+    const initData = tg?.initData || "";
+    const $ = (id) => document.getElementById(id);
+
+    const COLORS = ["#ef4444", "#3b82f6", "#16a34a", "#f59e0b", "#8b5cf6"];
+    const state = {
+      balance: 0,
+      level: 1,
+      referrals: 0,
+      ref_link: "",
+      min_withdraw: 10000,
+      tubes: [],
+      history: [],
+      selected: null,
+    };
+
+    function authHeaders() {
+      return {
+        "Content-Type": "application/json",
+        "X-Init-Data": initData,
+      };
     }
-  } catch (e) {}
-}
-function checkSub() { loadState("/api/check-sub"); }
-startLevel(1);
-loadState();
-</script>
+
+    function openTab(id, el) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+      $(id).classList.add("active");
+      el.classList.add("active");
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("uz-UZ") + " so'm";
+    }
+
+    function renderUI() {
+      $("balPill").textContent = fmt(state.balance);
+      $("balBig").textContent = fmt(state.balance);
+      $("refCount").textContent = state.referrals;
+      $("refLink").textContent = state.ref_link || "Bot orqali kiring";
+      $("minWdText").textContent = "Minimal yechish: " + fmt(state.min_withdraw);
+      $("stageLabel").textContent = `${state.level}-bosqich • ranglarni ajrating`;
+    }
+
+    function makeLevel(lvl) {
+      const colorCount = Math.min(COLORS.length, 2 + (lvl % 4));
+      const pool = [];
+      for (let c = 0; c < colorCount; c++) {
+        for (let k = 0; k < 4; k++) pool.push(COLORS[c]);
+      }
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = (i * 7 + lvl * 13) % (i + 1);
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      const tubes = Array.from({ length: colorCount }, (_, i) => pool.slice(i * 4, i * 4 + 4));
+      tubes.push([], []);
+      state.tubes = tubes;
+      state.history = [];
+      state.selected = null;
+      $("gameMsg").textContent = "";
+      renderTubes();
+    }
+
+    function resetLevel() {
+      makeLevel(state.level);
+    }
+
+    function undoMove() {
+      const prev = state.history.pop();
+      if (!prev) return;
+      state.tubes = prev;
+      state.selected = null;
+      renderTubes();
+    }
+
+    function isSolved() {
+      return state.tubes.every(
+        (t) => t.length === 0 || (t.length === 4 && t.every((c) => c === t[0]))
+      );
+    }
+
+    async function tapTube(idx) {
+      if (state.selected === null) {
+        if (state.tubes[idx].length > 0) {
+          state.selected = idx;
+          renderTubes();
+        }
+        return;
+      }
+      if (state.selected === idx) {
+        state.selected = null;
+        renderTubes();
+        return;
+      }
+      const from = state.tubes[state.selected];
+      const to = state.tubes[idx];
+      const top = from[from.length - 1];
+      if (to.length < 4 && (to.length === 0 || to[to.length - 1] === top)) {
+        state.history.push(state.tubes.map((t) => [...t]));
+        while (
+          from.length > 0 &&
+          to.length < 4 &&
+          from[from.length - 1] === top
+        ) {
+          to.push(from.pop());
+        }
+      }
+      state.selected = null;
+      renderTubes();
+
+      if (isSolved()) {
+        $("gameMsg").textContent = "Bosqich yakunlandi!";
+        const r = await fetch("/api/level-complete", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({ level: state.level }),
+        });
+        if (r.ok) {
+          const d = await r.json();
+          Object.assign(state, d);
+          renderUI();
+        } else {
+          state.level += 1;
+          renderUI();
+        }
+        setTimeout(() => makeLevel(state.level), 500);
+      }
+    }
+
+    function renderTubes() {
+      const box = $("tubes");
+      box.innerHTML = "";
+      state.tubes.forEach((tube, i) => {
+        const el = document.createElement("div");
+        el.className = "tube" + (state.selected === i ? " selected" : "");
+        el.onclick = () => tapTube(i);
+        tube.forEach((color) => {
+          const b = document.createElement("div");
+          b.className = "ball";
+          b.style.background = color;
+          el.appendChild(b);
+        });
+        box.appendChild(el);
+      });
+    }
+
+    async function copyRef() {
+      if (!state.ref_link) return;
+      try {
+        await navigator.clipboard.writeText(state.ref_link);
+        $("refMsg").textContent = "Nusxalandi";
+      } catch {
+        $("refMsg").textContent = "Qo'lda nusxalang";
+      }
+    }
+
+    async function sendWd() {
+      $("wdMsg").textContent = "";
+      const r = await fetch("/api/withdraw", {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ card: $("cardInput").value }),
+      });
+      const d = await r.json();
+      if (r.ok) {
+        Object.assign(state, d);
+        $("cardInput").value = "";
+        $("wdMsg").textContent = "So'rov yuborildi";
+        renderUI();
+      } else {
+        $("wdMsg").textContent = d.detail || "Xatolik yuz berdi";
+      }
+    }
+
+    async function boot() {
+      if (initData) {
+        const r = await fetch("/api/me", { headers: authHeaders() });
+        if (r.ok) Object.assign(state, await r.json());
+      }
+      renderUI();
+      makeLevel(state.level);
+    }
+
+    boot();
+  </script>
 </body>
 </html>
